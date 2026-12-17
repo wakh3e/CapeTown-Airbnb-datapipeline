@@ -4,6 +4,13 @@ terraform {
       source = "hashicorp/aws"
     }
   }
+
+  backend "s3" {
+    bucket       = "muzi-capetown-airbnb-tfstate-2026"
+    key          = "capetown-airbnb/terraform.tfstate"
+    region       = "af-south-1"
+    use_lockfile = true
+  }
 }
 
 provider "aws" {
