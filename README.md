@@ -11,9 +11,6 @@ reviews for cities around the world. The data is messy and changes between snaps
 test of the skills I want to demonstrate: reproducible ingestion, dimensional modelling,
 automated data quality checks and infrastructure as code.
 
-Design is inspired by Bee0933's `inside-airbnb-pipeline`, but applied to Cape Town,
-with my own modelling and testing decisions.
-
 ## Goals
 
 - Build a pipeline that runs reliably without manual steps, from raw files to analytics-ready tables
