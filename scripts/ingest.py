@@ -14,8 +14,11 @@ FILES = ["listings.csv.gz", "calendar.csv.gz", "reviews.csv.gz"]
 
 
 def s3_key(snapshot: str, filename: str) -> str:
-    return f"raw/inside_airbnb/city=cape-town/snapshot_date={snapshot}/{filename}"
-
+    dataset = filename.removesuffix(".csv.gz")  # "listings.csv.gz" -> "listings"
+    return (
+        f"raw/inside_airbnb/{dataset}/"
+        f"city=cape-town/snapshot_date={snapshot}/{filename}"
+    )
 
 def already_uploaded(s3, key: str) -> bool:
     try:
